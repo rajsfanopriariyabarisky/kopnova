@@ -1,8 +1,12 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
+ini_set('display_errors', '0');
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Sesuaikan 4 variabel di bawah ini dengan kredensial database hosting saat upload ke server
 $host = 'localhost';
 $dbname = 'db_kopnova';
 $username = 'root';

@@ -13,7 +13,7 @@ if (!isset($role_badge)) {
     $role_badge = $role_labels[$role] ?? strtoupper($role);
 }
 
-$uri = $_SERVER['REQUEST_URI'] ?? '';
+$uri = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '';
 
 if (!function_exists('kopNavClass')) {
     function kopNavClass(bool $active): string {
@@ -42,7 +42,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         background: #FAFBF7;
     }
 
-    /* SIDEBAR FIXED DI KIRI (ANTI IKUT SCROLL) */
     #mainSidebar {
         position: fixed !important;
         top: 0 !important;
@@ -64,7 +63,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         will-change: width, transform;
     }
 
-    /* KONTEN KANAN MENYESUAIKAN OTOMATIS */
     body > main,
     .kop-main {
         margin-left: var(--kop-sb-w) !important;
@@ -77,7 +75,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         transition: margin-left var(--kop-sb-ease), width var(--kop-sb-ease) !important;
     }
 
-    /* TOMBOL RAIL HANDLE DI GARIS BATAS KANAN SIDEBAR */
     .kop-rail-handle {
         position: absolute;
         top: 25px;
@@ -104,7 +101,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* HEADER BRAND BERSIH (TANPA KOTAK GLASS) */
     .kop-brand-bar {
         padding: 18px 18px 16px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -131,7 +127,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
     }
 
-    /* AREA SCROLL MENU */
     .kop-sb-scroll {
         flex: 1;
         overflow-y: auto;
@@ -147,7 +142,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
     .kop-sb-scroll::-webkit-scrollbar-track { background: transparent; }
     .kop-sb-scroll::-webkit-scrollbar-thumb { background: rgba(52, 211, 153, 0.28); border-radius: 99px; }
 
-    /* HEADER SECTION DENGAN GARIS HALUS */
     .kop-sec-title {
         display: flex;
         align-items: center;
@@ -183,7 +177,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         gap: 3px;
     }
 
-    /* ITEM NAVIGASI DENGAN LEFT ACCENT BAR */
     .kop-link {
         position: relative;
         display: flex;
@@ -240,7 +233,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         color: #FBBF24;
     }
 
-    /* FOOTER USER & KELUAR SESI */
     .kop-sb-footer {
         padding: 12px 14px 14px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -296,7 +288,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         color: #FFFFFF;
     }
 
-    /* MODE RINGKAS / MINI RAIL DESKTOP (>= 768px) */
     @media (min-width: 768px) {
         body.kop-rail-mini #mainSidebar {
             width: var(--kop-sb-mini) !important;
@@ -358,7 +349,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         }
     }
 
-    /* FLOATING TOOLTIP SAAT MODE MINI RAIL */
     #kopRailTooltip {
         position: fixed;
         left: 86px;
@@ -378,7 +368,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         z-index: 9999;
     }
 
-    /* BACKDROP MOBILE */
     #kopMobileBackdrop {
         display: none;
         position: fixed;
@@ -387,7 +376,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         z-index: 90;
     }
 
-    /* MODE DRAWER MOBILE (< 768px) */
     @media (max-width: 767px) {
         #mainSidebar {
             width: 270px !important;
@@ -416,21 +404,16 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
     }
 </style>
 
-<!-- TOOLTIP KHUSUS MODE RINGKAS -->
 <div id="kopRailTooltip"></div>
-
-<!-- BACKDROP GELAP MOBILE -->
 <div id="kopMobileBackdrop" onclick="kopToggleSidebar(false)"></div>
 
 <aside id="mainSidebar" aria-label="Navigasi Utama">
-    <!-- EDGE RAIL HANDLE (DESKTOP BUKA/TUTUP) -->
     <button type="button" class="kop-rail-handle kop-desktop-only" onclick="kopToggleSidebar()" title="Buka / Tutup Sidebar" aria-label="Buka atau Tutup Sidebar">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
     </button>
 
-    <!-- BRAND HEADER -->
     <div class="kop-brand-bar">
         <a href="<?= BASE_URL ?>/modules/dashboard/index.php" style="display:flex; align-items:center; gap:11px; text-decoration:none; min-width:0;">
             <div class="kop-logo-mark">K</div>
@@ -442,20 +425,18 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
             </div>
         </a>
 
-        <!-- TOMBOL TUTUP KHUSUS HP -->
         <button type="button" class="kop-mobile-only" onclick="kopToggleSidebar(false)" aria-label="Tutup Menu" style="width:32px; height:32px; border-radius:9px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); color:#E2E8F0; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
     </div>
 
-    <!-- MENU NAVIGASI PER SECTION -->
     <nav class="kop-sb-scroll">
 
         <!-- SECTION 1: RINGKASAN -->
         <div>
             <div class="kop-sec-title">Ringkasan</div>
             <div class="kop-menu-stack">
-                <a href="<?= BASE_URL ?>/modules/dashboard/index.php" class="<?= kopNavClass(strpos($uri, 'dashboard') !== false) ?>" data-tip="Dashboard <?= ucfirst(htmlspecialchars($role)) ?>">
+                <a href="<?= BASE_URL ?>/modules/dashboard/index.php" class="<?= kopNavClass(strpos($uri, '/modules/dashboard/') !== false) ?>" data-tip="Dashboard <?= ucfirst(htmlspecialchars($role)) ?>">
                     <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
                         <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Dashboard <?= ucfirst(htmlspecialchars($role)) ?></span>
@@ -465,24 +446,23 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         </div>
 
         <?php if ($role === 'konsumen'): ?>
-            <!-- SECTION 2: MASTER DATA & WILAYAH -->
             <div>
                 <div class="kop-sec-title">Master Data &amp; Wilayah</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/wilayah/index.php" class="<?= kopNavClass(strpos($uri, 'wilayah') !== false) ?>" data-tip="Divisi Wilayah & Primer">
+                    <a href="<?= BASE_URL ?>/modules/wilayah/index.php" class="<?= kopNavClass(strpos($uri, '/modules/wilayah/') !== false) ?>" data-tip="Divisi Wilayah & Primer">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Divisi Wilayah &amp; Primer</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/users/index.php" class="<?= kopNavClass(strpos($uri, 'users') !== false) ?>" data-tip="Manajemen Akun & User">
+                    <a href="<?= BASE_URL ?>/modules/users/index.php" class="<?= kopNavClass(strpos($uri, '/modules/users/') !== false) ?>" data-tip="Manajemen Akun & User">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Manajemen Akun &amp; User</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/produk/index.php" class="<?= kopNavClass(strpos($uri, 'produk') !== false) ?>" data-tip="Katalog Produk Nasional">
+                    <a href="<?= BASE_URL ?>/modules/produk/index.php" class="<?= kopNavClass(strpos($uri, '/modules/produk/') !== false) ?>" data-tip="Katalog Produk Nasional">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Katalog Produk Nasional</span>
@@ -491,24 +471,23 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
                 </div>
             </div>
 
-            <!-- SECTION 3: OPERASIONAL & LOGISTIK -->
             <div>
                 <div class="kop-sec-title">Operasional &amp; Logistik</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/early_warning/index.php" class="<?= kopNavClass(strpos($uri, 'early_warning') !== false) ?>" data-tip="Early Warning & Restock">
+                    <a href="<?= BASE_URL ?>/modules/early_warning/index.php" class="<?= kopNavClass(strpos($uri, '/modules/early_warning/') !== false) ?>" data-tip="Early Warning & Restock">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Early Warning &amp; Restock</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/order_routing/index.php" class="<?= kopNavClass(strpos($uri, 'order_routing') !== false) ?>" data-tip="Order Routing & Surat Jalan">
+                    <a href="<?= BASE_URL ?>/modules/order_routing/index.php" class="<?= kopNavClass(strpos($uri, '/modules/order_routing/') !== false) ?>" data-tip="Order Routing & Surat Jalan">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Order Routing &amp; Surat Jalan</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/transaksi/index.php" class="<?= kopNavClass(strpos($uri, 'transaksi') !== false) ?>" data-tip="Semua Transaksi Masuk">
+                    <a href="<?= BASE_URL ?>/modules/transaksi/index.php" class="<?= kopNavClass(strpos($uri, '/modules/transaksi/') !== false) ?>" data-tip="Semua Transaksi Masuk">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Semua Transaksi Masuk</span>
@@ -517,24 +496,23 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
                 </div>
             </div>
 
-            <!-- SECTION 4: KEUANGAN & KEBIJAKAN -->
             <div>
                 <div class="kop-sec-title">Keuangan &amp; Kebijakan</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/regulasi_harga/index.php" class="<?= kopNavClass(strpos($uri, 'regulasi_harga') !== false) ?>" data-tip="Harga Acuan & Margin SHU">
+                    <a href="<?= BASE_URL ?>/modules/regulasi_harga/index.php" class="<?= kopNavClass(strpos($uri, '/modules/regulasi_harga/') !== false) ?>" data-tip="Harga Acuan & Margin SHU">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Harga Acuan &amp; Margin SHU</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/settlement/index.php" class="<?= kopNavClass(strpos($uri, 'settlement') !== false) ?>" data-tip="Keuangan & Settlement Dana">
+                    <a href="<?= BASE_URL ?>/modules/settlement/index.php" class="<?= kopNavClass(strpos($uri, '/modules/settlement/') !== false) ?>" data-tip="Keuangan & Settlement Dana">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Keuangan &amp; Settlement Dana</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/laporan_eksekutif/index.php" class="<?= kopNavClass(strpos($uri, 'laporan_eksekutif') !== false) ?>" data-tip="Ekspor Laporan & Audit Trail">
+                    <a href="<?= BASE_URL ?>/modules/laporan_eksekutif/index.php" class="<?= kopNavClass(strpos($uri, '/modules/laporan_eksekutif/') !== false) ?>" data-tip="Ekspor Laporan & Audit Trail">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Ekspor Laporan &amp; Audit Trail</span>
@@ -545,24 +523,23 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         <?php endif; ?>
 
         <?php if ($role === 'primer'): ?>
-            <!-- SECTION 2: HULU & STOK UNIT -->
             <div>
                 <div class="kop-sec-title">Hulu &amp; Stok Unit</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/pasokan/index.php" class="<?= kopNavClass(strpos($uri, 'pasokan') !== false) ?>" data-tip="Verifikasi Pasokan Petani">
+                    <a href="<?= BASE_URL ?>/modules/pasokan/index.php" class="<?= kopNavClass(strpos($uri, '/modules/pasokan/') !== false) ?>" data-tip="Verifikasi Pasokan Petani">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Verifikasi Pasokan Petani</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/early_warning/index.php" class="<?= kopNavClass(strpos($uri, 'early_warning') !== false) ?>" data-tip="Instruksi Restock Pusat">
+                    <a href="<?= BASE_URL ?>/modules/early_warning/index.php" class="<?= kopNavClass(strpos($uri, '/modules/early_warning/') !== false) ?>" data-tip="Instruksi Restock Pusat">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Instruksi Restock Pusat</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/produk/index.php" class="<?= kopNavClass(strpos($uri, 'produk') !== false) ?>" data-tip="Upload & Etalase Produk">
+                    <a href="<?= BASE_URL ?>/modules/produk/index.php" class="<?= kopNavClass(strpos($uri, '/modules/produk/') !== false) ?>" data-tip="Upload & Etalase Produk">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Upload &amp; Etalase Produk</span>
@@ -571,18 +548,17 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
                 </div>
             </div>
 
-            <!-- SECTION 3: DISTRIBUSI & ORDER -->
             <div>
                 <div class="kop-sec-title">Distribusi &amp; Order</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/order_routing/index.php" class="<?= kopNavClass(strpos($uri, 'order_routing') !== false) ?>" data-tip="Picking List Kecamatan">
+                    <a href="<?= BASE_URL ?>/modules/order_routing/index.php" class="<?= kopNavClass(strpos($uri, '/modules/order_routing/') !== false) ?>" data-tip="Picking List Kecamatan">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Picking List Kecamatan</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/transaksi/index.php" class="<?= kopNavClass(strpos($uri, 'transaksi') !== false) ?>" data-tip="Pesanan Wilayah">
+                    <a href="<?= BASE_URL ?>/modules/transaksi/index.php" class="<?= kopNavClass(strpos($uri, '/modules/transaksi/') !== false) ?>" data-tip="Pesanan Wilayah">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Pesanan Wilayah</span>
@@ -591,24 +567,23 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
                 </div>
             </div>
 
-            <!-- SECTION 4: KEUANGAN & LAPORAN -->
             <div>
                 <div class="kop-sec-title">Keuangan &amp; Laporan</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/settlement/index.php" class="<?= kopNavClass(strpos($uri, 'settlement') !== false) ?>" data-tip="Pencairan Dana & Kas Unit">
+                    <a href="<?= BASE_URL ?>/modules/settlement/index.php" class="<?= kopNavClass(strpos($uri, '/modules/settlement/') !== false) ?>" data-tip="Pencairan Dana & Kas Unit">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Pencairan Dana &amp; Kas Unit</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/regulasi_harga/index.php" class="<?= kopNavClass(strpos($uri, 'regulasi_harga') !== false) ?>" data-tip="Standar Harga Pusat (HAP)">
+                    <a href="<?= BASE_URL ?>/modules/regulasi_harga/index.php" class="<?= kopNavClass(strpos($uri, '/modules/regulasi_harga/') !== false) ?>" data-tip="Standar Harga Pusat (HAP)">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Standar Harga Pusat (HAP)</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/laporan_eksekutif/index.php" class="<?= kopNavClass(strpos($uri, 'laporan_eksekutif') !== false) ?>" data-tip="Ekspor Laporan Unit">
+                    <a href="<?= BASE_URL ?>/modules/laporan_eksekutif/index.php" class="<?= kopNavClass(strpos($uri, '/modules/laporan_eksekutif/') !== false) ?>" data-tip="Ekspor Laporan Unit">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Ekspor Laporan Unit</span>
@@ -619,18 +594,17 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         <?php endif; ?>
 
         <?php if ($role === 'petani'): ?>
-            <!-- SECTION 2: AKTIVITAS PANEN -->
             <div>
                 <div class="kop-sec-title">Aktivitas Panen</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/pasokan/index.php" class="<?= kopNavClass(strpos($uri, 'pasokan') !== false) ?>" data-tip="Setor Hasil Panen Baru">
+                    <a href="<?= BASE_URL ?>/modules/pasokan/index.php" class="<?= kopNavClass(strpos($uri, '/modules/pasokan/') !== false) ?>" data-tip="Setor Hasil Panen Baru">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Setor Hasil Panen Baru</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/early_warning/index.php" class="<?= kopNavClass(strpos($uri, 'early_warning') !== false) ?>" data-tip="Target Panen & Restock">
+                    <a href="<?= BASE_URL ?>/modules/early_warning/index.php" class="<?= kopNavClass(strpos($uri, '/modules/early_warning/') !== false) ?>" data-tip="Target Panen & Restock">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Target Panen &amp; Restock</span>
@@ -639,18 +613,17 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
                 </div>
             </div>
 
-            <!-- SECTION 3: PENDAPATAN & ACUAN -->
             <div>
                 <div class="kop-sec-title">Pendapatan &amp; Acuan</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/settlement/index.php" class="<?= kopNavClass(strpos($uri, 'settlement') !== false) ?>" data-tip="Rekap Pencairan Hasil Panen">
+                    <a href="<?= BASE_URL ?>/modules/settlement/index.php" class="<?= kopNavClass(strpos($uri, '/modules/settlement/') !== false) ?>" data-tip="Rekap Pencairan Hasil Panen">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Rekap Pencairan Hasil Panen</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/regulasi_harga/index.php" class="<?= kopNavClass(strpos($uri, 'regulasi_harga') !== false) ?>" data-tip="Acuan Harga Beli (HAP)">
+                    <a href="<?= BASE_URL ?>/modules/regulasi_harga/index.php" class="<?= kopNavClass(strpos($uri, '/modules/regulasi_harga/') !== false) ?>" data-tip="Acuan Harga Beli (HAP)">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Acuan Harga Beli (HAP)</span>
@@ -661,18 +634,17 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
         <?php endif; ?>
 
         <?php if ($role === 'buyer'): ?>
-            <!-- SECTION 2: MARKETPLACE & ORDER -->
             <div>
                 <div class="kop-sec-title">Marketplace &amp; Order</div>
                 <div class="kop-sec-mini-line"></div>
                 <div class="kop-menu-stack">
-                    <a href="<?= BASE_URL ?>/modules/marketplace/index.php" class="<?= kopNavClass(strpos($uri, 'marketplace/index') !== false) ?>" data-tip="Belanja Komoditas">
+                    <a href="<?= BASE_URL ?>/modules/marketplace/index.php" class="<?= kopNavClass(strpos($uri, '/modules/marketplace/') !== false && strpos($uri, 'keranjang') === false) ?>" data-tip="Belanja Komoditas">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Belanja Komoditas</span>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/marketplace/keranjang.php" class="<?= kopNavClass(strpos($uri, 'keranjang') !== false) ?>" data-tip="Keranjang Belanja (<?= (int)$cart_count ?>)">
+                    <a href="<?= BASE_URL ?>/modules/marketplace/keranjang.php" class="<?= kopNavClass(strpos($uri, '/modules/marketplace/keranjang') !== false) ?>" data-tip="Keranjang Belanja (<?= (int)$cart_count ?>)">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Keranjang Belanja</span>
@@ -681,7 +653,7 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
                             <?= (int)$cart_count ?>
                         </span>
                     </a>
-                    <a href="<?= BASE_URL ?>/modules/transaksi/index.php" class="<?= kopNavClass(strpos($uri, 'transaksi') !== false) ?>" data-tip="Riwayat Pembelian">
+                    <a href="<?= BASE_URL ?>/modules/transaksi/index.php" class="<?= kopNavClass(strpos($uri, '/modules/transaksi/') !== false) ?>" data-tip="Riwayat Pembelian">
                         <span style="display:flex; align-items:center; gap:11px; min-width:0;">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                             <span class="kop-hide-mini" style="overflow:hidden; text-overflow:ellipsis;">Riwayat Pembelian</span>
@@ -693,7 +665,6 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
 
     </nav>
 
-    <!-- FOOTER AKUN & KELUAR SESI -->
     <div class="kop-sb-footer">
         <div class="kop-user-strip" title="<?= htmlspecialchars($user['nama_lengkap'] ?? 'Pengguna KOPNOVA') ?>">
             <div class="kop-avatar-box"><?= htmlspecialchars($initial) ?></div>
@@ -715,10 +686,8 @@ $initial  = strtoupper(substr(trim($user['nama_lengkap'] ?? 'K'), 0, 1));
 </aside>
 
 <main class="kop-main">
-    <!-- TOPBAR WORKSPACE -->
     <header style="background:#FFFFFF; padding:13px 26px; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; position:sticky; top:0; z-index:40;">
         <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-            <!-- TOMBOL MENU KHUSUS HP -->
             <button type="button" onclick="kopToggleSidebar(true)" title="Buka Menu" class="kop-mobile-only" style="width:36px; height:36px; border-radius:10px; background:#042F24; border:none; color:#FFFFFF; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>

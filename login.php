@@ -24,7 +24,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([$username]);
     $user = $stmt->fetch();
 
-    // Hapus backdoor '123' plaintext; murni gunakan password_verify()
     if ($user && password_verify($password, $user['password'])) {
         session_regenerate_id(true);
         unset($user['password']);
@@ -65,7 +64,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             -webkit-font-smoothing: antialiased;
         }
 
-        /* DEKORASI BOKEH CAHAYA LATAR (GPU TRANSLATE3D RINGAN) */
         .bokeh-orb {
             position: fixed;
             border-radius: 50%;
@@ -100,7 +98,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             animation: orbFloat 7s ease-in-out infinite;
         }
 
-        /* MAIN SPLIT-CARD CONTAINER */
         .login-card {
             width: 100%;
             max-width: 1040px;
@@ -116,7 +113,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* SISI KIRI */
         .left-panel {
             flex: 1 1 480px;
             min-height: 360px;
@@ -175,7 +171,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             pointer-events: none;
         }
 
-        /* SISI KANAN */
         .right-panel {
             flex: 1 1 420px;
             background: #1E4638;
@@ -216,7 +211,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             box-shadow: 0 0 0 3.5px rgba(98, 163, 158, 0.24);
         }
 
-        /* TOMBOL ICON MATA PASSWORD */
         .eye-toggle-btn {
             position: absolute;
             right: 12px;
@@ -329,7 +323,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             75% { transform: translate3d(5px, 0, 0); }
         }
 
-        /* RESPONSIVE MOBILE & TABLET */
         @media (max-width: 900px) {
             .wave-divider {
                 display: none;
@@ -368,18 +361,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
-    <!-- DEKORASI BOKEH CAHAYA LATAR -->
     <div class="bokeh-orb orb-1"></div>
     <div class="bokeh-orb orb-2"></div>
     <div class="bokeh-orb orb-3"></div>
 
-    <!-- MAIN SPLIT-CARD CONTAINER -->
     <div class="login-card">
 
-        <!-- SISI KIRI: FULL ILUSTRASI BACKGROUND MENGISI SELURUH AREA -->
         <div class="left-panel">
-            
-            <!-- HEADER LOGO KIRI ATAS -->
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; z-index:2; flex-wrap:wrap;">
                 <a href="index.php" class="glass-pill-brand">
                     <div style="width:36px; height:36px; background:linear-gradient(135deg, #1B5E20, #2E7D32); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-weight:800; font-size:18px;">K</div>
@@ -394,7 +382,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </a>
             </div>
 
-            <!-- BAGIAN BAWAH PANEL KIRI: BADGE EKOSISTEM & COPYRIGHT -->
             <div style="z-index:2; margin-top:auto; padding-top:28px;">
                 <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.94); padding:7px 14px; border-radius:99px; box-shadow:0 6px 16px rgba(0,0,0,0.15); margin-bottom:12px;">
                     <span style="width:8px; height:8px; border-radius:50%; background:#10B981; flex-shrink:0;"></span>
@@ -411,15 +398,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </div>
 
-            <!-- PEMISAH GELOMBANG ORGANIK (SVG WAVE DIVIDER MENYATU KE PANEL KANAN) -->
             <svg viewBox="0 0 100 600" preserveAspectRatio="none" class="wave-divider">
                 <path d="M0,0 C45,140 95,240 60,390 C35,490 65,550 40,600 L100,600 L100,0 Z" fill="#1E4638"></path>
             </svg>
         </div>
 
-        <!-- SISI KANAN: FORM LOGIN HIJAU GELAP ELEGAN -->
         <div class="right-panel">
-            
             <div class="form-wrapper">
                 <h1 style="margin:0 0 6px; font-size:32px; font-weight:800; letter-spacing:-0.4px; color:#FFFFFF;">Login</h1>
                 <p style="margin:0 0 24px; font-size:13px; color:#A7C7BC;">Masuk ke ruang kerja RBAC sesuai peran Anda.</p>
@@ -442,7 +426,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div style="position:relative;">
                             <input type="password" name="password" id="passwordInput" placeholder="Enter your password" required autocomplete="current-password" class="input-pill" style="padding-right:48px;">
                             <button type="button" onclick="togglePassword()" id="toggleBtn" class="eye-toggle-btn" aria-label="Tampilkan atau sembunyikan kata sandi" title="Tampilkan Kata Sandi">
-                                <!-- Ikon Mata Tertutup (Default saat password tersembunyi) -->
                                 <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
                                     <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
@@ -452,7 +435,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </button>
                         </div>
                         <div style="text-align:right; margin-top:6px;">
-                            <span style="font-size:11px; color:#7BB3AE; text-decoration:underline; cursor:pointer;" onclick="alert('Gunakan akun cepat di bawah dengan kata sandi: 123')">Lupa Password?</span>
+                            <span style="font-size:11px; color:#7BB3AE; text-decoration:underline; cursor:pointer;" onclick="alert('Gunakan akun cepat di bawah dengan kata sandi: password')">Lupa Password?</span>
                         </div>
                     </div>
 
@@ -461,10 +444,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </button>
                 </form>
 
-                <!-- SELECTOR AKSES CEPAT 4 ROLE RBAC -->
+                <!-- SELECTOR AKSES CEPAT 4 ROLE RBAC (HAPUS BLOK INI SETELAH DEMO CLIENT SELESAI) -->
                 <div style="margin-top:24px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1); text-align:center;">
                     <div style="font-size:11px; color:#9BC2B6; margin-bottom:10px;">
-                        Pilih Akun Uji Coba Cepat <span style="color:#62A39E; font-weight:700;">(Sandi: 123)</span>
+                        Pilih Akun Uji Coba Cepat <span style="color:#62A39E; font-weight:700;">(Sandi: password)</span>
                     </div>
                     <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:7px;">
                         <button type="button" data-role="konsumen" onclick="isiDemo('konsumen', this)" class="role-pill">Konsumen</button>
@@ -475,7 +458,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </div>
 
-            <!-- FOOTER KANAN BAWAH -->
             <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; font-size:11px; color:#8BB8AA; margin-top:24px;">
                 <a href="index.php" style="color:#7BB3AE; text-decoration:underline;">Syarat & Ketentuan</a>
                 <div style="text-align:right;">
@@ -490,7 +472,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script>
         function isiDemo(roleUser, btn) {
             document.getElementById('usernameInput').value = roleUser;
-            document.getElementById('passwordInput').value = '123';
+            document.getElementById('passwordInput').value = 'password';
 
             document.querySelectorAll('.role-pill').forEach(el => {
                 el.classList.remove('active');
@@ -509,12 +491,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (input.type === 'password') {
                 input.type = 'text';
                 btn.title = 'Sembunyikan Kata Sandi';
-                // Ikon Mata Terbuka (Password terlihat)
                 icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
             } else {
                 input.type = 'password';
                 btn.title = 'Tampilkan Kata Sandi';
-                // Ikon Mata Tertutup (Password disembunyikan)
                 icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
             }
         }
@@ -522,7 +502,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         window.addEventListener('DOMContentLoaded', () => {
             const u = document.getElementById('usernameInput').value.trim();
             if (u) {
-                document.getElementById('passwordInput').value = '123';
+                document.getElementById('passwordInput').value = 'password';
                 const matchingPill = document.querySelector(`.role-pill[data-role="${u}"]`);
                 if (matchingPill) {
                     matchingPill.classList.add('active');
